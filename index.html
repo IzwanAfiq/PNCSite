@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PNC Robotics</title>
+<meta name="claude:search" content="Landing page for PNC Robotics with STEM robot kits, competition robots, prices in ringgit and contact details. Dark blue design with a Malay and English switch.">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6e6;--card:#fffdf8;--line:#f0d3a6;--txt:#2a1705;--dim:#70573a;--or:#ff8a14;--ye:#ffc21a;--deep:#a84b00;color-scheme:light}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3,.price,.brand{font-family:'Chakra Petch',Inter,sans-serif;line-height:1.2}
+.wrap{max-width:1040px;margin:auto;padding:0 20px}
+a{color:var(--deep)}
+nav{position:sticky;top:0;background:rgba(255,246,230,.95);border-bottom:1px solid var(--line);z-index:2}
+nav .wrap{display:flex;gap:16px;align-items:center;height:60px}
+.brand{margin-right:auto;font-size:18px}nav a{color:var(--txt);text-decoration:none;font-size:14px}
+button.lang{background:none;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:5px 10px;cursor:pointer}
+header{text-align:center;padding:48px 0 56px;background:radial-gradient(60% 70% at 50% 20%,#ffd98a,transparent)}
+header img{width:min(220px,60%)}
+h1{font-size:clamp(28px,5vw,46px);margin:20px auto 12px;max-width:18em}
+header p{color:var(--dim);max-width:34em;margin:0 auto 24px}
+.btn{display:inline-block;border:0;border-radius:10px;padding:11px 20px;font:600 15px Inter,sans-serif;text-decoration:none;text-align:center;background:linear-gradient(90deg,var(--ye),var(--or));color:var(--txt)}
+.btn.off{background:var(--line);color:var(--dim);cursor:default}
+section{padding:48px 0}h2{font-size:30px;margin-bottom:20px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.photo{aspect-ratio:4/3;border:1px dashed var(--line);border-radius:10px;display:grid;place-items:center;color:var(--dim);font-size:13px}
+.photo:has(img){border-color:transparent}.photo img{width:100%;height:100%;object-fit:contain;border-radius:10px}
+.card p{color:var(--dim);font-size:14px;flex:1}
+.price{font-size:28px;color:var(--deep)}.price small{font-size:13px;color:var(--dim)}
+.contact{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+dl{align-items:center;display:grid;grid-template-columns:max-content 1fr;gap:8px 20px;margin-bottom:18px}dt{color:var(--dim)}
+.todo{color:var(--deep);font-style:italic}
+.link{background:none;border:0;color:var(--dim);text-decoration:underline;cursor:pointer;font:inherit}
+dialog{margin:auto;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--txt);padding:20px;width:min(92vw,360px)}
+#editor{width:min(94vw,640px);max-height:90vh}dialog::backdrop{background:rgba(42,23,5,.5)}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:8px}
+input,textarea{display:block;width:100%;font:16px Inter,sans-serif;color:var(--txt);background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 14px;min-width:0}legend{font-weight:600;padding:0 6px}
+.thumb{max-width:140px;border-radius:8px;margin-bottom:8px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;position:sticky;bottom:-20px;background:var(--card);padding:12px 0}
+.ghost{background:none;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 14px;cursor:pointer}
+.float{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:3;display:flex;gap:8px;align-items:center;background:#0f7a43;color:#fff;border-radius:40px;padding:13px 20px;font-weight:600;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.float[hidden]{display:none}footer{padding-bottom:90px}
+button.btn{cursor:pointer}[role=status]{color:var(--deep);font-size:14px}
+footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:var(--dim);font-size:13px}
+nav a.tab{padding:6px 2px;border-bottom:3px solid transparent}nav a.tab.on{border-color:var(--or);font-weight:600}
+@media(max-width:520px){nav .wrap{gap:10px;padding:0 12px}.brand{font-size:15px}nav a.tab{font-size:13px}}
+@media(max-width:360px){.brand{font-size:0}}
+.simview{padding:0;height:calc(100vh - 61px);height:calc(100dvh - 61px);display:flex;flex-direction:column}
+.simview[hidden]{display:none}.simbar{display:flex;justify-content:flex-end;padding:6px 12px}
+.simview iframe{flex:1;width:100%;border:0;background:#111}
+</style></head><body>
+<nav><div class="wrap"><span class="brand">PNC Robotics</span><a class="tab" href="#products" data-t="tabP"></a><a class="tab" href="#simulasi" data-t="tabS"></a><a class="tab" href="#contact" data-t="tabC"></a><button class="lang" id="lang"></button></div></nav>
+<div id="home"><header><div class="wrap"><img src="logo.webp" alt="PNC Robotics">
+<h1 data-t="h1"></h1><p data-t="sub"></p><a class="btn" href="#products" data-t="see"></a></div></header>
+<main class="wrap">
+<section id="products"><h2 data-t="navP"></h2><div class="grid" id="grid"></div></section>
+<section id="contact"><h2 data-t="navC"></h2><div class="contact"><dl id="info"></dl><span id="wa"></span></div></section>
+</main>
+<footer>© <span id="yr"></span> PNC Robotics · <button class="link" id="admin">Admin</button></footer>
+</div>
+<section class="simview" id="sim" hidden><div class="simbar"><button class="ghost" id="full" data-t="full"></button></div><iframe id="frame" title="PNC Sumo Arena" allow="fullscreen" allowfullscreen></iframe></section>
+<a id="float" class="float" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.3 7.9L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>WhatsApp</a>
+<dialog id="login"><form id="lf"><h3>Admin login</h3><label>Username<input id="u" autocomplete="username" required></label><label>Password<input id="p" type="password" autocomplete="current-password" required></label>
+<p role="status" id="lmsg"></p><div class="bar"><button class="btn">Log in</button><button type="button" class="ghost" onclick="login.close()">Cancel</button></div></form></dialog>
+<dialog id="editor"><h2>Edit site</h2><div id="fields"></div><div class="bar"><button class="btn" id="save">Save changes</button><button class="ghost" id="add">Add product</button><button class="ghost" id="close">Close</button><span role="status" id="emsg"></span></div></dialog>
+<script>
+// Starting content. Saved admin edits replace it.
+let CONTACT={whatsapp:'60139575066',address:'Pekan, Pahang',social:'https://www.facebook.com/profile.php?id=61594447980968'};
+let PRODUCTS=[
+ {name:{ms:'Soccer Robot (Rembat)',en:'Soccer Robot (Rembat)'},price:1000,photo:'',d:{ms:'Robot bola sepak untuk pertandingan.',en:'A soccer robot for competitions.'}},
+ {name:{ms:'Robot STEM (Bilis Evo)',en:'STEM Robot (Bilis Evo)'},price:800,photo:'',d:{ms:'Robot STEM untuk pembelajaran dan aktiviti sekolah.',en:'A STEM robot for lessons and school activities.'}},
+ {name:{ms:'Robot Sumo 500g (Chelot)',en:'500g Sumo Robot (Chelot)'},price:900,photo:'chelot.webp',d:{ms:'Robot sumo kelas 500g untuk pertandingan.',en:'A 500g class sumo robot for competitions.'}},
+ {name:{ms:'Robot Sumo 1KG (Badak)',en:'1KG Sumo Robot (Badak)'},price:1300,photo:'',d:{ms:'Robot sumo kelas 1KG untuk pertandingan.',en:'A 1KG class sumo robot for competitions.'}}
+];
+let HERO={ms:{h1:'Robot untuk STEM sekolah dan pertandingan',sub:'Kit dan robot daripada PNC Robotics untuk guru dan pelajar.'},en:{h1:'Robots for school STEM and competitions',sub:'Kits and robots from PNC Robotics for teachers and students.'}};
+const T={
+ ms:{navP:'Produk & Harga',tabP:'Produk',tabS:'Simulasi',tabC:'Hubungi',full:'Skrin penuh',navC:'Hubungi Kami',h1:'Robot untuk STEM sekolah dan pertandingan',sub:'Kit dan robot daripada PNC Robotics untuk guru dan pelajar.',see:'Lihat produk',order:'Tempah di WhatsApp',chat:'WhatsApp kami',soon:'Nombor belum ditetapkan',photo:'Gambar akan ditambah',todo:'Belum diisi',phone:'Telefon',email:'E-mel',address:'Alamat',social:'Media sosial',msg:'Nak beli robot: '},
+ en:{navP:'Products & Prices',tabP:'Products',tabS:'Simulator',tabC:'Contact',full:'Full screen',navC:'Contact Us',h1:'Robots for school STEM and competitions',sub:'Kits and robots from PNC Robotics for teachers and students.',see:'See products',order:'Order on WhatsApp',chat:'WhatsApp us',soon:'Number not added yet',photo:'Photo coming soon',todo:'Not added yet',phone:'Phone',email:'Email',address:'Address',social:'Social media',msg:'Nak beli robot: '}
+};
+let L='ms';try{if(localStorage.getItem('pnc-lang')==='en')L='en'}catch(e){}
+const $=i=>document.getElementById(i);
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function wa(label,msg){
+ if(!CONTACT.whatsapp)return el('span','btn off',T[L].soon);
+ const a=el('a','btn',label);a.href='https://wa.me/'+CONTACT.whatsapp+(msg?'?text='+encodeURIComponent(msg):'');a.target='_blank';a.rel='noopener';return a}
+function draw(){
+ const t={...T[L],...HERO[L]};document.documentElement.lang=L;
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+ $('lang').textContent=L==='ms'?'EN':'BM';
+ $('grid').replaceChildren(...PRODUCTS.map(p=>{
+  const c=el('article','card'),ph=el('div','photo',p.photo?null:t.photo);
+  if(p.photo){const i=el('img');i.src=p.photo;i.alt=p.name[L];ph.append(i)}
+  const price=el('div','price','RM'+p.price);if(p.per&&p.per[L])price.append(el('small','',' '+p.per[L]));
+  c.append(ph,el('h3','',p.name[L]),el('p','',p.d[L]),price,wa(t.order,t.msg+p.name[L]));return c}));
+ $('info').replaceChildren(...['address','social'].flatMap(k=>{const v=CONTACT[k],dd=el('dd',v?'':'todo',v||t.todo);
+  if(k==='social'&&/^https:\/\//.test(v)){const a=el('a','btn','Facebook');a.href=v;a.target='_blank';a.rel='noopener';dd.replaceChildren(a)}
+  return[el('dt','',t[k]),dd]}));
+ $('wa').replaceChildren(wa(t.chat,'Nak beli robot'));
+ const f=$('float');f.hidden=!CONTACT.whatsapp||location.hash==='#simulasi';f.href='https://wa.me/'+CONTACT.whatsapp+'?text='+encodeURIComponent('Nak beli robot')}
+$('lang').onclick=()=>{L=L==='ms'?'en':'ms';try{localStorage.setItem('pnc-lang',L)}catch(e){}draw()};
+$('yr').textContent=new Date().getFullYear();draw();
+function route(){
+ const h=location.hash,on=h==='#simulasi';$('home').hidden=on;$('sim').hidden=!on;
+ if(on&&!$('frame').getAttribute('src'))$('frame').src='sim.html';
+ if(!on&&!$('frame').hidden&&$('frame').getAttribute('src'))$('frame').removeAttribute('src');
+ document.querySelectorAll('a.tab').forEach(a=>a.classList.toggle('on',a.getAttribute('href')===(h||'#products')));
+ draw();if(on)scrollTo(0,0);else if(h)$(h.slice(1))?.scrollIntoView()}
+addEventListener('hashchange',route);route();
+$('full').onclick=()=>$('frame').requestFullscreen?.().catch(()=>{});
+function apply(d){if(!d)return;CONTACT=d.contact;PRODUCTS=d.products;HERO=d.hero;draw()}
+async function api(body){
+ const r=await fetch('/api/site',body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'}).catch(()=>null);if(!r)throw new Error('Editing works on the live website only.');
+ const j=await r.json().catch(()=>null);if(!r.ok||!j)throw new Error(j&&j.error||'Editing works on the live website only.');return j}
+api().then(j=>apply(j.data)).catch(()=>{});
+let auth=null,draft=null,dirty=false;
+$('admin').onclick=()=>{if(auth)return openEditor();$('lmsg').textContent='';$('login').showModal()};
+$('lf').onsubmit=async e=>{e.preventDefault();const a={user:$('u').value.trim(),pass:$('p').value};$('lmsg').textContent='Checking…';
+ try{const j=await api({...a,action:'login'});auth=a;apply(j.data);$('p').value='';$('login').close();openEditor()}catch(x){$('lmsg').textContent=x.message}};
+function openEditor(){if(!dirty)draft=JSON.parse(JSON.stringify({contact:CONTACT,products:PRODUCTS,hero:HERO}));$('emsg').textContent='';form();$('editor').showModal()}
+function field(label,obj,key,type){
+ const l=el('label','',label),i=el(type==='area'?'textarea':'input');if(type==='number'){i.type='number';i.min=0}
+ i.value=obj[key]??'';i.oninput=()=>{obj[key]=type==='number'?Number(i.value):i.value;dirty=true};l.append(i);return l}
+function box(title,...kids){const f=el('fieldset');f.append(el('legend','',title),...kids);return f}
+async function shrink(file){
+ const img=await createImageBitmap(file),k=Math.min(1,1000/Math.max(img.width,img.height)),c=el('canvas');
+ c.width=img.width*k;c.height=img.height*k;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82)}
+function photo(p){
+ const wrap=el('div'),l=el('label','','Photo'),i=el('input');i.type='file';i.accept='image/*';
+ if(p.photo){const t=el('img','thumb');t.src=p.photo;t.alt='';const x=el('button','link','Remove photo');x.onclick=()=>{p.photo='';dirty=true;form()};wrap.append(t,x)}
+ i.onchange=async()=>{if(!i.files[0])return;$('emsg').textContent='Uploading photo…';$('save').disabled=true;
+  try{const j=await api({...auth,action:'photo',image:await shrink(i.files[0])});p.photo=j.url;dirty=true;$('emsg').textContent='Photo added. Press Save changes.';form()}
+  catch(x){$('emsg').textContent='Photo failed: '+x.message}$('save').disabled=false};
+ l.append(i);wrap.append(l);return wrap}
+function form(){
+ const c=draft.contact,h=draft.hero;
+ $('fields').replaceChildren(
+  box('Headline',field('Headline (BM)',h.ms,'h1'),field('Headline (EN)',h.en,'h1'),field('Subtitle (BM)',h.ms,'sub'),field('Subtitle (EN)',h.en,'sub')),
+  box('Contact',field('WhatsApp (with country code, digits only)',c,'whatsapp'),field('Address',c,'address','area'),field('Facebook link (starts with https://)',c,'social')),
+  ...draft.products.map((p,n)=>{const del=el('button','link','Delete this product');let sure=false;
+   del.onclick=()=>{if(!sure){sure=true;del.textContent='Tap again to delete';return}draft.products.splice(n,1);dirty=true;form()};
+   return box('Product '+(n+1),field('Name (BM)',p.name,'ms'),field('Name (EN)',p.name,'en'),field('Price (RM)',p,'price','number'),field('Description (BM)',p.d,'ms','area'),field('Description (EN)',p.d,'en','area'),photo(p),del)}))}
+$('add').onclick=()=>{draft.products.push({name:{ms:'Produk baru',en:'New product'},price:0,photo:'',d:{ms:'',en:''}});dirty=true;form();$('fields').lastChild.scrollIntoView()};
+$('close').onclick=()=>$('editor').close();
+$('save').onclick=async()=>{$('emsg').textContent='Saving…';$('save').disabled=true;
+ try{const j=await api({...auth,action:'save',data:draft});dirty=false;apply(j.data);draft=JSON.parse(JSON.stringify(j.data));form();$('emsg').textContent='Saved. Visitors see it now.'}
+ catch(x){$('emsg').textContent='Not saved: '+x.message}$('save').disabled=false};
+</script></body></html>

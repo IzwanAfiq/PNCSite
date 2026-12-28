@@ -1,0 +1,81 @@
+const crypto = require('crypto');
+const { put, list, del } = require('@vercel/blob');
+// Admin login comes from Vercel environment variables, never from the code.
+const AUTH = { user: process.env.ADMIN_USER, salt: process.env.ADMIN_SALT, hash: process.env.ADMIN_HASH };
+
+// Slows down password guessing: 5 wrong tries per address locks it for 15 minutes.
+// Held in memory, so each server instance counts on its own.
+const fails = new Map();
+const LOCK_MS = 15 * 60 * 1000;
+const tries = (ip) => {
+  const f = fails.get(ip);
+  return f && Date.now() - f.at < LOCK_MS ? f.n : 0;
+};
+
+const ok = (user, pass) => {
+  if (!AUTH.salt || !AUTH.hash) return false;
+  const h = crypto.scryptSync(String(pass || '').slice(0, 200), AUTH.salt, 32);
+  return crypto.timingSafeEqual(h, Buffer.from(AUTH.hash, 'hex')) && user === AUTH.user;
+};
+// Each save is a new file, so a cached older copy is never read back.
+const versions = async () =>
+  (await list({ prefix: 'site/' })).blobs.sort((a, b) => a.pathname.localeCompare(b.pathname));
+const load = async () => {
+  const v = await versions();
+  return v.length ? (await fetch(v[v.length - 1].url)).json() : null;
+};
+
+const str = (x, n = 300) => String(x ?? '').slice(0, n);
+const two = (o) => ({ ms: str(o?.ms, 1000), en: str(o?.en, 1000) });
+const clean = (d) => ({
+  contact: {
+    whatsapp: str(d.contact.whatsapp).replace(/\D/g, ''),
+    address: str(d.contact.address), social: /^https:\/\//.test(d.contact.social) ? str(d.contact.social) : '',
+  },
+  hero: {
+    ms: { h1: str(d.hero.ms.h1), sub: str(d.hero.ms.sub) },
+    en: { h1: str(d.hero.en.h1), sub: str(d.hero.en.sub) },
+  },
+  products: d.products.slice(0, 50).map((p) => ({
+    name: two(p.name), d: two(p.d), per: p.per ? two(p.per) : undefined,
+    price: Math.max(0, Number(p.price) || 0),
+    photo: /^https:\/\/[\w-]+\.public\.blob\.vercel-storage\.com\//.test(p.photo) || /^[\w-]+\.(jpg|webp)$/.test(p.photo) ? p.photo : '',
+  })),
+});
+
+module.exports = async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  try {
+    if (req.method === 'GET') return res.status(200).json({ data: await load() });
+    if (req.method !== 'POST') return res.status(405).json({ error: 'Not allowed' });
+    const { user, pass, action, data, image } = req.body || {};
+    const ip = String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || '').split(',')[0];
+    if (tries(ip) >= 5) return res.status(429).json({ error: 'Too many wrong tries. Wait 15 minutes.' });
+    if (!ok(user, pass)) {
+      fails.set(ip, { n: tries(ip) + 1, at: Date.now() });
+      await new Promise((r) => setTimeout(r, 1500));
+      return res.status(401).json({ error: 'Wrong username or password' });
+    }
+    fails.delete(ip);
+    if (action === 'login') return res.status(200).json({ data: await load() });
+    if (action === 'photo') {
+      const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(image || '');
+      if (!m) return res.status(400).json({ error: 'Invalid image' });
+      const { url } = await put('photos/p.jpg', Buffer.from(m[1], 'base64'),
+        { access: 'public', contentType: 'image/jpeg', addRandomSuffix: true });
+      return res.status(200).json({ url });
+    }
+    if (action === 'save') {
+      const next = clean(data);
+      await put(`site/${Date.now()}.json`, JSON.stringify(next),
+        { access: 'public', contentType: 'application/json', addRandomSuffix: false });
+      const old = (await versions()).slice(0, -10).map((b) => b.url);
+      if (old.length) await del(old);
+      return res.status(200).json({ data: next });
+    }
+    return res.status(400).json({ error: 'Unknown action' });
+  } catch (e) {
+    console.error(e);
+    return res.status(500).json({ error: 'Server error, please try again' });
+  }
+};
