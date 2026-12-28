@@ -48,6 +48,8 @@ nav a.tab{padding:6px 2px;border-bottom:3px solid transparent}nav a.tab.on{borde
 @media(max-width:360px){.brand{font-size:0}}
 #games p.lead{color:var(--dim);margin:-10px 0 20px}
 .card .btn{align-self:stretch}
+.shot{aspect-ratio:8/5;border-radius:10px;overflow:hidden}.shot img{width:100%;height:100%;object-fit:cover;display:block}
+#apps{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
 </style></head><body>
 <nav><div class="wrap"><span class="brand">PNC Robotics</span><a class="tab" href="#products" data-t="tabP"></a><a class="tab" href="#gamifikasi" data-t="tabS"></a><a class="tab" href="#contact" data-t="tabC"></a><button class="lang" id="lang"></button></div></nav>
 <div id="home"><header><div class="wrap"><img src="logo.webp" alt="PNC Robotics">
@@ -73,13 +75,15 @@ let PRODUCTS=[
  {name:{ms:'Robot Sumo 1KG (Badak)',en:'1KG Sumo Robot (Badak)'},price:1300,photo:'',d:{ms:'Robot sumo kelas 1KG untuk pertandingan.',en:'A 1KG class sumo robot for competitions.'}}
 ];
 let APPS=[
- {name:'PNC Sumo Arena',url:'https://pnc-sumo-arena.vercel.app',d:{ms:'Pandu robot sumo mini dalam gelanggang 3D.',en:'Drive a mini sumo robot in a 3D ring.'}},
- {name:'PNC Robo Soccer',url:'https://pnc-robo-soccer.vercel.app',d:{ms:'Permainan bola sepak robot 2 lawan 2.',en:'A 2 vs 2 robot soccer game.'}}
+ {name:'PNC Sumo Arena',url:'https://pnc-sumo-arena.vercel.app',photo:'game-sumo.webp',d:{ms:'Pandu robot sumo mini dalam gelanggang 3D.',en:'Drive a mini sumo robot in a 3D ring.'}},
+ {name:'PNC Robo Soccer',url:'https://pnc-robo-soccer.vercel.app',photo:'game-soccer.webp',d:{ms:'Permainan bola sepak robot 2 lawan 2.',en:'A 2 vs 2 robot soccer game.'}},
+ {name:'PNC Line Tracer',url:'https://pnc-line-tracer.vercel.app',photo:'game-line.webp',d:{ms:'Aturcara robot penjejak garisan dengan blok kod.',en:'Program a line follower robot with code blocks.'}},
+ {name:'Permainan baharu',url:'',photo:'soon.webp',d:{ms:'Akan datang.',en:'Coming soon.'}}
 ];
 let HERO={ms:{h1:'Robot untuk STEM sekolah dan pertandingan',sub:'Kit dan robot daripada PNC Robotics untuk guru dan pelajar.'},en:{h1:'Robots for school STEM and competitions',sub:'Kits and robots from PNC Robotics for teachers and students.'}};
 const T={
- ms:{navP:'Produk & Harga',tabP:'Produk',tabS:'Gamifikasi',lead:'Cuba permainan dan simulasi robot PNC.',play:'Buka',tabC:'Hubungi',navC:'Hubungi Kami',h1:'Robot untuk STEM sekolah dan pertandingan',sub:'Kit dan robot daripada PNC Robotics untuk guru dan pelajar.',see:'Lihat produk',order:'Tempah di WhatsApp',chat:'WhatsApp kami',soon:'Nombor belum ditetapkan',photo:'Gambar akan ditambah',todo:'Belum diisi',phone:'Telefon',email:'E-mel',address:'Alamat',social:'Media sosial',msg:'Nak beli robot: '},
- en:{navP:'Products & Prices',tabP:'Products',tabS:'Gamification',lead:'Try PNC robot games and simulators.',play:'Open',tabC:'Contact',navC:'Contact Us',h1:'Robots for school STEM and competitions',sub:'Kits and robots from PNC Robotics for teachers and students.',see:'See products',order:'Order on WhatsApp',chat:'WhatsApp us',soon:'Number not added yet',photo:'Photo coming soon',todo:'Not added yet',phone:'Phone',email:'Email',address:'Address',social:'Social media',msg:'Nak beli robot: '}
+ ms:{navP:'Produk & Harga',tabP:'Produk',tabS:'Gamifikasi',lead:'Cuba permainan dan simulasi robot PNC.',play:'Buka',coming:'Akan datang',tabC:'Hubungi',navC:'Hubungi Kami',h1:'Robot untuk STEM sekolah dan pertandingan',sub:'Kit dan robot daripada PNC Robotics untuk guru dan pelajar.',see:'Lihat produk',order:'Tempah di WhatsApp',chat:'WhatsApp kami',soon:'Nombor belum ditetapkan',photo:'Gambar akan ditambah',todo:'Belum diisi',phone:'Telefon',email:'E-mel',address:'Alamat',social:'Media sosial',msg:'Nak beli robot: '},
+ en:{navP:'Products & Prices',tabP:'Products',tabS:'Gamification',lead:'Try PNC robot games and simulators.',play:'Open',coming:'Coming soon',tabC:'Contact',navC:'Contact Us',h1:'Robots for school STEM and competitions',sub:'Kits and robots from PNC Robotics for teachers and students.',see:'See products',order:'Order on WhatsApp',chat:'WhatsApp us',soon:'Number not added yet',photo:'Photo coming soon',todo:'Not added yet',phone:'Phone',email:'Email',address:'Address',social:'Social media',msg:'Nak beli robot: '}
 };
 let L='ms';try{if(localStorage.getItem('pnc-lang')==='en')L='en'}catch(e){}
 const $=i=>document.getElementById(i);
@@ -100,8 +104,11 @@ function draw(){
   if(k==='social'&&/^https:\/\//.test(v)){const a=el('a','btn','Facebook');a.href=v;a.target='_blank';a.rel='noopener';dd.replaceChildren(a)}
   return[el('dt','',t[k]),dd]}));
  $('wa').replaceChildren(wa(t.chat,'Nak beli robot'));
- $('apps').replaceChildren(...APPS.filter(a=>/^https:\/\//.test(a.url)).map(a=>{
-  const c=el('article','card'),o=el('a','btn',t.play);o.href=a.url;o.target='_blank';o.rel='noopener';
+ $('apps').replaceChildren(...APPS.map(a=>{
+  const c=el('article','card'),live=/^https:\/\/./.test(a.url),o=el(live?'a':'span',live?'btn':'btn off',live?t.play:t.coming);
+  if(live){o.href=a.url;o.target='_blank';o.rel='noopener'}
+  if(a.photo){const sh=el('div','shot'),i=el('img');i.src=a.photo;i.alt=a.name;sh.append(i);
+   if(live){const k=el('a');k.href=a.url;k.target='_blank';k.rel='noopener';k.append(sh);c.append(k)}else c.append(sh)}
   c.append(el('h3','',a.name),el('p','',a.d[L]),o);return c}));
  const f=$('float');f.hidden=!CONTACT.whatsapp;f.href='https://wa.me/'+CONTACT.whatsapp+'?text='+encodeURIComponent('Nak beli robot')}
 $('lang').onclick=()=>{L=L==='ms'?'en':'ms';try{localStorage.setItem('pnc-lang',L)}catch(e){}draw()};
@@ -146,9 +153,9 @@ function form(){
    return box('Product '+(n+1),field('Name (BM)',p.name,'ms'),field('Name (EN)',p.name,'en'),field('Price (RM)',p,'price','number'),field('Description (BM)',p.d,'ms','area'),field('Description (EN)',p.d,'en','area'),photo(p),del)}),
   ...draft.apps.map((a,n)=>{const del=el('button','link','Delete this app');let sure=false;
    del.onclick=()=>{if(!sure){sure=true;del.textContent='Tap again to delete';return}draft.apps.splice(n,1);dirty=true;form()};
-   return box('Gamification app '+(n+1),field('Name',a,'name'),field('App link (starts with https://)',a,'url'),field('Description (BM)',a.d,'ms','area'),field('Description (EN)',a.d,'en','area'),del)}))}
+   return box('Gamification app '+(n+1),field('Name',a,'name'),field('App link (leave empty to show Coming soon)',a,'url'),field('Description (BM)',a.d,'ms','area'),field('Description (EN)',a.d,'en','area'),photo(a),del)}))}
 $('add').onclick=()=>{draft.products.push({name:{ms:'Produk baru',en:'New product'},price:0,photo:'',d:{ms:'',en:''}});dirty=true;form();$('fields').lastChild.scrollIntoView()};
-$('addapp').onclick=()=>{draft.apps.push({name:'App baru',url:'https://',d:{ms:'',en:''}});dirty=true;form();$('fields').lastChild.scrollIntoView()};
+$('addapp').onclick=()=>{draft.apps.push({name:'App baru',url:'',photo:'',d:{ms:'',en:''}});dirty=true;form();$('fields').lastChild.scrollIntoView()};
 $('close').onclick=()=>$('editor').close();
 $('save').onclick=async()=>{$('emsg').textContent='Saving…';$('save').disabled=true;
  try{const j=await api({...auth,action:'save',data:draft});dirty=false;apply(j.data);draft=JSON.parse(JSON.stringify(j.data));form();$('emsg').textContent='Saved. Visitors see it now.'}

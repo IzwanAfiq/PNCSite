@@ -27,6 +27,9 @@ const load = async () => {
 
 const str = (x, n = 300) => String(x ?? '').slice(0, n);
 const two = (o) => ({ ms: str(o?.ms, 1000), en: str(o?.en, 1000) });
+// Only photos uploaded here, or files shipped with the site.
+const pic = (u) =>
+  /^https:\/\/[\w-]+\.public\.blob\.vercel-storage\.com\//.test(u) || /^[\w-]+\.(jpg|webp)$/.test(u) ? u : '';
 const clean = (d) => ({
   contact: {
     whatsapp: str(d.contact.whatsapp).replace(/\D/g, ''),
@@ -37,12 +40,12 @@ const clean = (d) => ({
     en: { h1: str(d.hero.en.h1), sub: str(d.hero.en.sub) },
   },
   apps: Array.isArray(d.apps) ? d.apps.slice(0, 30).map((a) => ({
-    name: str(a.name, 100), d: two(a.d), url: /^https:\/\//.test(a.url) ? str(a.url) : '',
+    name: str(a.name, 100), d: two(a.d), url: /^https:\/\//.test(a.url) ? str(a.url) : '', photo: pic(a.photo),
   })) : undefined,
   products: d.products.slice(0, 50).map((p) => ({
     name: two(p.name), d: two(p.d), per: p.per ? two(p.per) : undefined,
     price: Math.max(0, Number(p.price) || 0),
-    photo: /^https:\/\/[\w-]+\.public\.blob\.vercel-storage\.com\//.test(p.photo) || /^[\w-]+\.(jpg|webp)$/.test(p.photo) ? p.photo : '',
+    photo: pic(p.photo),
   })),
 });
 
