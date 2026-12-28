@@ -61,6 +61,7 @@ nav .brand{display:flex;align-items:center;gap:8px;white-space:nowrap}nav .brand
 #zoom{width:auto;max-width:94vw;padding:8px;cursor:zoom-out}#zoom img{display:block;max-width:100%;max-height:85vh}
 @media(max-width:640px){nav .wrap{flex-wrap:wrap;height:auto;padding-top:8px;row-gap:2px;justify-content:space-between}nav .brand{font-size:16px;order:0}nav .brand img{width:30px;height:30px}button.lang{order:1}nav a.tab{order:2;font-size:13px}nav .wrap::after{content:'';order:1;flex-basis:100%;height:0}}
 section{scroll-margin-top:90px}
+.price.blur{filter:blur(8px);user-select:none;align-self:flex-start}
 </style></head><body>
 <nav><div class="wrap"><span class="brand"><img src="icon.png" alt="" width="34" height="34">PNC Robotics</span><a class="tab" href="#products" data-t="tabP"></a><a class="tab" href="#gamifikasi" data-t="tabS"></a><a class="tab" href="#pencapaian" data-t="tabA"></a><a class="tab" href="#contact" data-t="tabC"></a><button class="lang" id="lang"></button></div></nav>
 <div id="home"><header><div class="wrap"><img src="logo.webp" alt="PNC Robotics">
@@ -112,7 +113,9 @@ function draw(){
  $('grid').replaceChildren(...PRODUCTS.map(p=>{
   const c=el('article','card'),ph=el('div','photo',p.photo?null:t.photo);
   if(p.photo){const i=el('img');i.src=p.photo;i.alt=p.name[L];ph.append(i)}
-  const price=el('div','price','RM'+p.price);if(p.per&&p.per[L])price.append(el('small','',' '+p.per[L]));
+  // No real photo yet: show a blurred stand-in, not the price.
+  const hide=p.photo==='soon.webp',price=el('div',hide?'price blur':'price',hide?'RM0000':'RM'+p.price);
+  if(hide){price.setAttribute('role','img');price.setAttribute('aria-label',t.coming)}else if(p.per&&p.per[L])price.append(el('small','',' '+p.per[L]));
   c.append(ph,el('h3','',p.name[L]),el('p','',p.d[L]),price,wa(t.order,t.msg+p.name[L]));return c}));
  $('info').replaceChildren(...['address','social'].flatMap(k=>{const v=CONTACT[k],dd=el('dd',v?'':'todo',v||t.todo);
   if(k==='social'&&/^https:\/\//.test(v)){const a=el('a','btn','Facebook');a.href=v;a.target='_blank';a.rel='noopener';dd.replaceChildren(a)}
