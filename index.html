@@ -46,37 +46,40 @@ footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:var
 nav a.tab{padding:6px 2px;border-bottom:3px solid transparent}nav a.tab.on{border-color:var(--or);font-weight:600}
 @media(max-width:520px){nav .wrap{gap:10px;padding:0 12px}.brand{font-size:15px}nav a.tab{font-size:13px}}
 @media(max-width:360px){.brand{font-size:0}}
-.simview{padding:0;height:calc(100vh - 61px);height:calc(100dvh - 61px);display:flex;flex-direction:column}
-.simview[hidden]{display:none}.simbar{display:flex;justify-content:flex-end;padding:6px 12px}
-.simview iframe{flex:1;width:100%;border:0;background:#111}
+#games p.lead{color:var(--dim);margin:-10px 0 20px}
+.card .btn{align-self:stretch}
 </style></head><body>
-<nav><div class="wrap"><span class="brand">PNC Robotics</span><a class="tab" href="#products" data-t="tabP"></a><a class="tab" href="#simulasi" data-t="tabS"></a><a class="tab" href="#contact" data-t="tabC"></a><button class="lang" id="lang"></button></div></nav>
+<nav><div class="wrap"><span class="brand">PNC Robotics</span><a class="tab" href="#products" data-t="tabP"></a><a class="tab" href="#gamifikasi" data-t="tabS"></a><a class="tab" href="#contact" data-t="tabC"></a><button class="lang" id="lang"></button></div></nav>
 <div id="home"><header><div class="wrap"><img src="logo.webp" alt="PNC Robotics">
 <h1 data-t="h1"></h1><p data-t="sub"></p><a class="btn" href="#products" data-t="see"></a></div></header>
 <main class="wrap">
 <section id="products"><h2 data-t="navP"></h2><div class="grid" id="grid"></div></section>
 <section id="contact"><h2 data-t="navC"></h2><div class="contact"><dl id="info"></dl><span id="wa"></span></div></section>
 </main>
-<footer>© <span id="yr"></span> PNC Robotics · <button class="link" id="admin">Admin</button></footer>
 </div>
-<section class="simview" id="sim" hidden><div class="simbar"><button class="ghost" id="full" data-t="full"></button></div><iframe id="frame" title="PNC Sumo Arena" allow="fullscreen" allowfullscreen></iframe></section>
+<main class="wrap" id="play" hidden><section id="games"><h2 data-t="tabS"></h2><p class="lead" data-t="lead"></p><div class="grid" id="apps"></div></section></main>
+<footer>© <span id="yr"></span> PNC Robotics · <button class="link" id="admin">Admin</button></footer>
 <a id="float" class="float" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.3 7.9L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>WhatsApp</a>
 <dialog id="login"><form id="lf"><h3>Admin login</h3><label>Username<input id="u" autocomplete="username" required></label><label>Password<input id="p" type="password" autocomplete="current-password" required></label>
 <p role="status" id="lmsg"></p><div class="bar"><button class="btn">Log in</button><button type="button" class="ghost" onclick="login.close()">Cancel</button></div></form></dialog>
-<dialog id="editor"><h2>Edit site</h2><div id="fields"></div><div class="bar"><button class="btn" id="save">Save changes</button><button class="ghost" id="add">Add product</button><button class="ghost" id="close">Close</button><span role="status" id="emsg"></span></div></dialog>
+<dialog id="editor"><h2>Edit site</h2><div id="fields"></div><div class="bar"><button class="btn" id="save">Save changes</button><button class="ghost" id="add">Add product</button><button class="ghost" id="addapp">Add app</button><button class="ghost" id="close">Close</button><span role="status" id="emsg"></span></div></dialog>
 <script>
 // Starting content. Saved admin edits replace it.
 let CONTACT={whatsapp:'60139575066',address:'Pekan, Pahang',social:'https://www.facebook.com/profile.php?id=61594447980968'};
 let PRODUCTS=[
  {name:{ms:'Soccer Robot (Rembat)',en:'Soccer Robot (Rembat)'},price:1000,photo:'',d:{ms:'Robot bola sepak untuk pertandingan.',en:'A soccer robot for competitions.'}},
  {name:{ms:'Robot STEM (Bilis Evo)',en:'STEM Robot (Bilis Evo)'},price:800,photo:'',d:{ms:'Robot STEM untuk pembelajaran dan aktiviti sekolah.',en:'A STEM robot for lessons and school activities.'}},
- {name:{ms:'Robot Sumo 500g (Chelot)',en:'500g Sumo Robot (Chelot)'},price:900,photo:'chelot.webp',d:{ms:'Robot sumo kelas 500g untuk pertandingan.',en:'A 500g class sumo robot for competitions.'}},
+ {name:{ms:'Robot Sumo 500g (Chelot)',en:'500g Sumo Robot (Chelot)'},price:900,photo:'chelot-logo.webp',d:{ms:'Robot sumo kelas 500g untuk pertandingan.',en:'A 500g class sumo robot for competitions.'}},
  {name:{ms:'Robot Sumo 1KG (Badak)',en:'1KG Sumo Robot (Badak)'},price:1300,photo:'',d:{ms:'Robot sumo kelas 1KG untuk pertandingan.',en:'A 1KG class sumo robot for competitions.'}}
+];
+let APPS=[
+ {name:'PNC Sumo Arena',url:'https://pnc-sumo-arena.vercel.app',d:{ms:'Pandu robot sumo mini dalam gelanggang 3D.',en:'Drive a mini sumo robot in a 3D ring.'}},
+ {name:'PNC Robo Soccer',url:'https://pnc-robo-soccer.vercel.app',d:{ms:'Permainan bola sepak robot 2 lawan 2.',en:'A 2 vs 2 robot soccer game.'}}
 ];
 let HERO={ms:{h1:'Robot untuk STEM sekolah dan pertandingan',sub:'Kit dan robot daripada PNC Robotics untuk guru dan pelajar.'},en:{h1:'Robots for school STEM and competitions',sub:'Kits and robots from PNC Robotics for teachers and students.'}};
 const T={
- ms:{navP:'Produk & Harga',tabP:'Produk',tabS:'Simulasi',tabC:'Hubungi',full:'Skrin penuh',navC:'Hubungi Kami',h1:'Robot untuk STEM sekolah dan pertandingan',sub:'Kit dan robot daripada PNC Robotics untuk guru dan pelajar.',see:'Lihat produk',order:'Tempah di WhatsApp',chat:'WhatsApp kami',soon:'Nombor belum ditetapkan',photo:'Gambar akan ditambah',todo:'Belum diisi',phone:'Telefon',email:'E-mel',address:'Alamat',social:'Media sosial',msg:'Nak beli robot: '},
- en:{navP:'Products & Prices',tabP:'Products',tabS:'Simulator',tabC:'Contact',full:'Full screen',navC:'Contact Us',h1:'Robots for school STEM and competitions',sub:'Kits and robots from PNC Robotics for teachers and students.',see:'See products',order:'Order on WhatsApp',chat:'WhatsApp us',soon:'Number not added yet',photo:'Photo coming soon',todo:'Not added yet',phone:'Phone',email:'Email',address:'Address',social:'Social media',msg:'Nak beli robot: '}
+ ms:{navP:'Produk & Harga',tabP:'Produk',tabS:'Gamifikasi',lead:'Cuba permainan dan simulasi robot PNC.',play:'Buka',tabC:'Hubungi',navC:'Hubungi Kami',h1:'Robot untuk STEM sekolah dan pertandingan',sub:'Kit dan robot daripada PNC Robotics untuk guru dan pelajar.',see:'Lihat produk',order:'Tempah di WhatsApp',chat:'WhatsApp kami',soon:'Nombor belum ditetapkan',photo:'Gambar akan ditambah',todo:'Belum diisi',phone:'Telefon',email:'E-mel',address:'Alamat',social:'Media sosial',msg:'Nak beli robot: '},
+ en:{navP:'Products & Prices',tabP:'Products',tabS:'Gamification',lead:'Try PNC robot games and simulators.',play:'Open',tabC:'Contact',navC:'Contact Us',h1:'Robots for school STEM and competitions',sub:'Kits and robots from PNC Robotics for teachers and students.',see:'See products',order:'Order on WhatsApp',chat:'WhatsApp us',soon:'Number not added yet',photo:'Photo coming soon',todo:'Not added yet',phone:'Phone',email:'Email',address:'Address',social:'Social media',msg:'Nak beli robot: '}
 };
 let L='ms';try{if(localStorage.getItem('pnc-lang')==='en')L='en'}catch(e){}
 const $=i=>document.getElementById(i);
@@ -97,18 +100,19 @@ function draw(){
   if(k==='social'&&/^https:\/\//.test(v)){const a=el('a','btn','Facebook');a.href=v;a.target='_blank';a.rel='noopener';dd.replaceChildren(a)}
   return[el('dt','',t[k]),dd]}));
  $('wa').replaceChildren(wa(t.chat,'Nak beli robot'));
- const f=$('float');f.hidden=!CONTACT.whatsapp||location.hash==='#simulasi';f.href='https://wa.me/'+CONTACT.whatsapp+'?text='+encodeURIComponent('Nak beli robot')}
+ $('apps').replaceChildren(...APPS.filter(a=>/^https:\/\//.test(a.url)).map(a=>{
+  const c=el('article','card'),o=el('a','btn',t.play);o.href=a.url;o.target='_blank';o.rel='noopener';
+  c.append(el('h3','',a.name),el('p','',a.d[L]),o);return c}));
+ const f=$('float');f.hidden=!CONTACT.whatsapp;f.href='https://wa.me/'+CONTACT.whatsapp+'?text='+encodeURIComponent('Nak beli robot')}
 $('lang').onclick=()=>{L=L==='ms'?'en':'ms';try{localStorage.setItem('pnc-lang',L)}catch(e){}draw()};
 $('yr').textContent=new Date().getFullYear();draw();
 function route(){
- const h=location.hash,on=h==='#simulasi';$('home').hidden=on;$('sim').hidden=!on;
- if(on&&!$('frame').getAttribute('src'))$('frame').src='sim.html';
- if(!on&&!$('frame').hidden&&$('frame').getAttribute('src'))$('frame').removeAttribute('src');
+ let h=location.hash;if(h==='#simulasi')h='#gamifikasi';
+ const on=h==='#gamifikasi';$('home').hidden=on;$('play').hidden=!on;
  document.querySelectorAll('a.tab').forEach(a=>a.classList.toggle('on',a.getAttribute('href')===(h||'#products')));
  draw();if(on)scrollTo(0,0);else if(h)$(h.slice(1))?.scrollIntoView()}
 addEventListener('hashchange',route);route();
-$('full').onclick=()=>$('frame').requestFullscreen?.().catch(()=>{});
-function apply(d){if(!d)return;CONTACT=d.contact;PRODUCTS=d.products;HERO=d.hero;draw()}
+function apply(d){if(!d)return;CONTACT=d.contact;PRODUCTS=d.products;HERO=d.hero;if(d.apps)APPS=d.apps;draw()}
 async function api(body){
  const r=await fetch('/api/site',body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'}).catch(()=>null);if(!r)throw new Error('Editing works on the live website only.');
  const j=await r.json().catch(()=>null);if(!r.ok||!j)throw new Error(j&&j.error||'Editing works on the live website only.');return j}
@@ -117,7 +121,7 @@ let auth=null,draft=null,dirty=false;
 $('admin').onclick=()=>{if(auth)return openEditor();$('lmsg').textContent='';$('login').showModal()};
 $('lf').onsubmit=async e=>{e.preventDefault();const a={user:$('u').value.trim(),pass:$('p').value};$('lmsg').textContent='Checking…';
  try{const j=await api({...a,action:'login'});auth=a;apply(j.data);$('p').value='';$('login').close();openEditor()}catch(x){$('lmsg').textContent=x.message}};
-function openEditor(){if(!dirty)draft=JSON.parse(JSON.stringify({contact:CONTACT,products:PRODUCTS,hero:HERO}));$('emsg').textContent='';form();$('editor').showModal()}
+function openEditor(){if(!dirty)draft=JSON.parse(JSON.stringify({contact:CONTACT,products:PRODUCTS,hero:HERO,apps:APPS}));$('emsg').textContent='';form();$('editor').showModal()}
 function field(label,obj,key,type){
  const l=el('label','',label),i=el(type==='area'?'textarea':'input');if(type==='number'){i.type='number';i.min=0}
  i.value=obj[key]??'';i.oninput=()=>{obj[key]=type==='number'?Number(i.value):i.value;dirty=true};l.append(i);return l}
@@ -139,8 +143,12 @@ function form(){
   box('Contact',field('WhatsApp (with country code, digits only)',c,'whatsapp'),field('Address',c,'address','area'),field('Facebook link (starts with https://)',c,'social')),
   ...draft.products.map((p,n)=>{const del=el('button','link','Delete this product');let sure=false;
    del.onclick=()=>{if(!sure){sure=true;del.textContent='Tap again to delete';return}draft.products.splice(n,1);dirty=true;form()};
-   return box('Product '+(n+1),field('Name (BM)',p.name,'ms'),field('Name (EN)',p.name,'en'),field('Price (RM)',p,'price','number'),field('Description (BM)',p.d,'ms','area'),field('Description (EN)',p.d,'en','area'),photo(p),del)}))}
+   return box('Product '+(n+1),field('Name (BM)',p.name,'ms'),field('Name (EN)',p.name,'en'),field('Price (RM)',p,'price','number'),field('Description (BM)',p.d,'ms','area'),field('Description (EN)',p.d,'en','area'),photo(p),del)}),
+  ...draft.apps.map((a,n)=>{const del=el('button','link','Delete this app');let sure=false;
+   del.onclick=()=>{if(!sure){sure=true;del.textContent='Tap again to delete';return}draft.apps.splice(n,1);dirty=true;form()};
+   return box('Gamification app '+(n+1),field('Name',a,'name'),field('App link (starts with https://)',a,'url'),field('Description (BM)',a.d,'ms','area'),field('Description (EN)',a.d,'en','area'),del)}))}
 $('add').onclick=()=>{draft.products.push({name:{ms:'Produk baru',en:'New product'},price:0,photo:'',d:{ms:'',en:''}});dirty=true;form();$('fields').lastChild.scrollIntoView()};
+$('addapp').onclick=()=>{draft.apps.push({name:'App baru',url:'https://',d:{ms:'',en:''}});dirty=true;form();$('fields').lastChild.scrollIntoView()};
 $('close').onclick=()=>$('editor').close();
 $('save').onclick=async()=>{$('emsg').textContent='Saving…';$('save').disabled=true;
  try{const j=await api({...auth,action:'save',data:draft});dirty=false;apply(j.data);draft=JSON.parse(JSON.stringify(j.data));form();$('emsg').textContent='Saved. Visitors see it now.'}

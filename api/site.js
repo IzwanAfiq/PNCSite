@@ -36,6 +36,9 @@ const clean = (d) => ({
     ms: { h1: str(d.hero.ms.h1), sub: str(d.hero.ms.sub) },
     en: { h1: str(d.hero.en.h1), sub: str(d.hero.en.sub) },
   },
+  apps: Array.isArray(d.apps) ? d.apps.slice(0, 30).map((a) => ({
+    name: str(a.name, 100), d: two(a.d), url: /^https:\/\//.test(a.url) ? str(a.url) : '',
+  })) : undefined,
   products: d.products.slice(0, 50).map((p) => ({
     name: two(p.name), d: two(p.d), per: p.per ? two(p.per) : undefined,
     price: Math.max(0, Number(p.price) || 0),
