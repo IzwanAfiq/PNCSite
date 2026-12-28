@@ -45,6 +45,9 @@ const clean = (d) => ({
   achievements: Array.isArray(d.achievements) ? d.achievements.slice(0, 100).map((a) => ({
     name: two(a.name), d: two(a.d), photo: pic(a.photo),
   })) : undefined,
+  workshops: Array.isArray(d.workshops) ? d.workshops.slice(0, 50).map((w) => ({
+    name: two(w.name), d: two(w.d), photo: pic(w.photo), url: /^https:\/\//.test(w.url) ? str(w.url) : '',
+  })) : undefined,
   products: d.products.slice(0, 50).map((p) => ({
     name: two(p.name), d: two(p.d), per: p.per ? two(p.per) : undefined,
     price: Math.max(0, Number(p.price) || 0),

@@ -62,8 +62,13 @@ nav .brand{display:flex;align-items:center;gap:8px;white-space:nowrap}nav .brand
 @media(max-width:640px){nav .wrap{flex-wrap:wrap;height:auto;padding-top:8px;row-gap:2px;justify-content:space-between}nav .brand{font-size:16px;order:0}nav .brand img{width:30px;height:30px}button.lang{order:1}nav a.tab{order:2;font-size:13px}nav .wrap::after{content:'';order:1;flex-basis:100%;height:0}}
 section{scroll-margin-top:90px}
 .price.blur{filter:blur(8px);user-select:none;align-self:flex-start}
+#work .lead{color:var(--dim);margin:-10px 0 20px}
+#wlist{grid-template-columns:repeat(auto-fill,minmax(min(299px,100%),1fr))}
+.fbv{width:267px;max-width:100%;height:476px;border:0;border-radius:10px;align-self:center;background:#111}
+nav a.tab{white-space:nowrap}
+@media(max-width:360px){nav a.tab{font-size:12px}nav .wrap{column-gap:6px}}
 </style></head><body>
-<nav><div class="wrap"><span class="brand"><img src="icon.png" alt="" width="34" height="34">PNC Robotics</span><a class="tab" href="#products" data-t="tabP"></a><a class="tab" href="#gamifikasi" data-t="tabS"></a><a class="tab" href="#pencapaian" data-t="tabA"></a><a class="tab" href="#contact" data-t="tabC"></a><button class="lang" id="lang"></button></div></nav>
+<nav><div class="wrap"><span class="brand"><img src="icon.png" alt="" width="34" height="34">PNC Robotics</span><a class="tab" href="#bengkel" data-t="tabW"></a><a class="tab" href="#products" data-t="tabP"></a><a class="tab" href="#gamifikasi" data-t="tabS"></a><a class="tab" href="#pencapaian" data-t="tabA"></a><a class="tab" href="#contact" data-t="tabC"></a><button class="lang" id="lang"></button></div></nav>
 <div id="home"><header><div class="wrap"><img src="logo.webp" alt="PNC Robotics">
 <h1 data-t="h1"></h1><p data-t="sub"></p><a class="btn" href="#products" data-t="see"></a></div></header>
 <main class="wrap">
@@ -73,18 +78,19 @@ section{scroll-margin-top:90px}
 </div>
 <main class="wrap" id="play" hidden><section id="games"><h2 data-t="tabS"></h2><p class="lead" data-t="lead"></p><div class="grid" id="apps"></div></section></main>
 <main class="wrap" id="ach" hidden><section><h2 data-t="tabA"></h2><p class="lead" data-t="alead"></p><p class="empty" id="aempty" data-t="aempty"></p><div class="grid" id="alist"></div></section></main>
+<main class="wrap" id="work" hidden><section><h2 data-t="tabW"></h2><p class="lead" data-t="wlead"></p><div class="grid" id="wlist"></div></section></main>
 <footer>© <span id="yr"></span> PNC Robotics · <button class="link" id="admin">Admin</button></footer>
 <a id="float" class="float" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.3 7.9L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>WhatsApp</a>
 <dialog id="zoom" onclick="this.close()"><img id="big" alt=""></dialog>
 <dialog id="login"><form id="lf"><h3>Admin login</h3><label>Username<input id="u" autocomplete="username" required></label><label>Password<input id="p" type="password" autocomplete="current-password" required></label>
 <p role="status" id="lmsg"></p><div class="bar"><button class="btn">Log in</button><button type="button" class="ghost" onclick="login.close()">Cancel</button></div></form></dialog>
-<dialog id="editor"><h2>Edit site</h2><div id="fields"></div><div class="bar"><button class="btn" id="save">Save changes</button><button class="ghost" id="add">Add product</button><button class="ghost" id="addapp">Add app</button><button class="ghost" id="addach">Add achievement</button><button class="ghost" id="close">Close</button><span role="status" id="emsg"></span></div></dialog>
+<dialog id="editor"><h2>Edit site</h2><div id="fields"></div><div class="bar"><button class="btn" id="save">Save changes</button><button class="ghost" id="add">Add product</button><button class="ghost" id="addapp">Add app</button><button class="ghost" id="addach">Add achievement</button><button class="ghost" id="addws">Add bengkel</button><button class="ghost" id="close">Close</button><span role="status" id="emsg"></span></div></dialog>
 <script>
 // Starting content. Saved admin edits replace it.
 let CONTACT={whatsapp:'60139575066',address:'Pekan, Pahang',social:'https://www.facebook.com/profile.php?id=61594447980968'};
 let PRODUCTS=[
  {name:{ms:'Soccer Robot (Rembat)',en:'Soccer Robot (Rembat)'},price:1000,photo:'soon.webp',d:{ms:'Robot bola sepak untuk pertandingan.',en:'A soccer robot for competitions.'}},
- {name:{ms:'Robot STEM (Bilis Evo)',en:'STEM Robot (Bilis Evo)'},price:800,photo:'',d:{ms:'Robot STEM untuk pembelajaran dan aktiviti sekolah.',en:'A STEM robot for lessons and school activities.'}},
+ {name:{ms:'Robot Battle STEM (Bilis Evo)',en:'Robot Battle STEM (Bilis Evo)'},price:800,photo:'bilis-evo.webp',d:{ms:'Robot STEM untuk pembelajaran dan aktiviti sekolah.',en:'A STEM robot for lessons and school activities.'}},
  {name:{ms:'Robot Sumo 500g (Chelot)',en:'500g Sumo Robot (Chelot)'},price:900,photo:'chelot-logo.webp',d:{ms:'Robot sumo kelas 500g untuk pertandingan.',en:'A 500g class sumo robot for competitions.'}},
  {name:{ms:'Robot Sumo 1KG (Badak)',en:'1KG Sumo Robot (Badak)'},price:1300,photo:'soon.webp',d:{ms:'Robot sumo kelas 1KG untuk pertandingan.',en:'A 1KG class sumo robot for competitions.'}}
 ];
@@ -95,10 +101,14 @@ let APPS=[
  {name:'Permainan baharu',url:'',photo:'soon.webp',d:{ms:'Akan datang.',en:'Coming soon.'}}
 ];
 let ACH=[];
+let WORK=[
+ {name:{ms:'Bengkel Robotik SK Relong, Kuala Lipis',en:'Robotics Workshop at SK Relong, Kuala Lipis'},url:'https://www.facebook.com/reel/1844566283093987',photo:'',d:{ms:'',en:''}},
+ {name:{ms:'Bengkel Robotik & Mini Soccer Game, SK Keratong Sepuluh',en:'Robotics Workshop & Mini Soccer Game, SK Keratong Sepuluh'},url:'https://www.facebook.com/reel/1612483270205885',photo:'',d:{ms:'',en:''}}
+];
 let HERO={ms:{h1:'Robot untuk STEM sekolah dan pertandingan',sub:'Kit dan robot daripada PNC Robotics untuk guru dan pelajar.'},en:{h1:'Robots for school STEM and competitions',sub:'Kits and robots from PNC Robotics for teachers and students.'}};
 const T={
- ms:{navP:'Produk & Harga',tabP:'Produk',tabS:'Gamifikasi',lead:'Cuba permainan dan simulasi robot PNC.',play:'Buka',coming:'Akan datang',tabC:'Hubungi',tabA:'Pencapaian',alead:'Pencapaian dan aktiviti PNC Robotics.',aempty:'Gambar akan ditambah tidak lama lagi.',navC:'Hubungi Kami',h1:'Robot untuk STEM sekolah dan pertandingan',sub:'Kit dan robot daripada PNC Robotics untuk guru dan pelajar.',see:'Lihat produk',order:'Tempah di WhatsApp',chat:'WhatsApp kami',soon:'Nombor belum ditetapkan',photo:'Gambar akan ditambah',todo:'Belum diisi',phone:'Telefon',email:'E-mel',address:'Alamat',social:'Media sosial',msg:'Nak beli robot: '},
- en:{navP:'Products & Prices',tabP:'Products',tabS:'Gamification',lead:'Try PNC robot games and simulators.',play:'Open',coming:'Coming soon',tabC:'Contact',tabA:'Achievements',alead:'PNC Robotics achievements and activities.',aempty:'Photos will be added soon.',navC:'Contact Us',h1:'Robots for school STEM and competitions',sub:'Kits and robots from PNC Robotics for teachers and students.',see:'See products',order:'Order on WhatsApp',chat:'WhatsApp us',soon:'Number not added yet',photo:'Photo coming soon',todo:'Not added yet',phone:'Phone',email:'Email',address:'Address',social:'Social media',msg:'Nak beli robot: '}
+ ms:{navP:'Produk & Harga',tabP:'Produk',tabS:'Gamifikasi',lead:'Cuba permainan dan simulasi robot PNC.',play:'Buka',coming:'Akan datang',tabC:'Hubungi',tabW:'Bengkel',wlead:'Bengkel robotik yang dikendalikan oleh PNC Robotics.',watch:'Tonton di Facebook',tabA:'Pencapaian',alead:'Pencapaian dan aktiviti PNC Robotics.',aempty:'Gambar akan ditambah tidak lama lagi.',navC:'Hubungi Kami',h1:'Robot untuk STEM sekolah dan pertandingan',sub:'Kit dan robot daripada PNC Robotics untuk guru dan pelajar.',see:'Lihat produk',order:'Tempah di WhatsApp',chat:'WhatsApp kami',soon:'Nombor belum ditetapkan',photo:'Gambar akan ditambah',todo:'Belum diisi',phone:'Telefon',email:'E-mel',address:'Alamat',social:'Media sosial',msg:'Nak beli robot: '},
+ en:{navP:'Products & Prices',tabP:'Products',tabS:'Gamification',lead:'Try PNC robot games and simulators.',play:'Open',coming:'Coming soon',tabC:'Contact',tabW:'Workshops',wlead:'Robotics workshops run by PNC Robotics.',watch:'Watch on Facebook',tabA:'Achievements',alead:'PNC Robotics achievements and activities.',aempty:'Photos will be added soon.',navC:'Contact Us',h1:'Robots for school STEM and competitions',sub:'Kits and robots from PNC Robotics for teachers and students.',see:'See products',order:'Order on WhatsApp',chat:'WhatsApp us',soon:'Number not added yet',photo:'Photo coming soon',todo:'Not added yet',phone:'Phone',email:'Email',address:'Address',social:'Social media',msg:'Nak beli robot: '}
 };
 let L='ms';try{if(localStorage.getItem('pnc-lang')==='en')L='en'}catch(e){}
 const $=i=>document.getElementById(i);
@@ -131,16 +141,23 @@ function draw(){
  $('alist').replaceChildren(...ACH.map(a=>{const c=el('article','card'),title=a.name[L]||a.name.ms||a.name.en,d=a.d[L]||a.d.ms||a.d.en;
   if(a.photo){const sh=el('button','ashot'),i=el('img');i.src=a.photo;i.alt=title;i.loading='lazy';sh.append(i);sh.onclick=()=>{$('big').src=a.photo;$('big').alt=title;$('zoom').showModal()};c.append(sh)}
   if(title)c.append(el('h3','',title));if(d)c.append(el('p','',d));return c}));
+ // Facebook players load only while the Bengkel tab is open.
+ $('wlist').replaceChildren(...(location.hash==='#bengkel'?WORK:[]).map(w=>{const c=el('article','card'),title=w.name[L]||w.name.ms||w.name.en,d=w.d[L]||w.d.ms||w.d.en;
+  if(/^https:\/\/www\.facebook\.com\/(reel\/\d|watch|[^\/]+\/videos\/)/.test(w.url)){const v=el('iframe','fbv');v.title=title;v.src='https://www.facebook.com/plugins/video.php?show_text=false&width=267&height=476&href='+encodeURIComponent(w.url);v.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';v.allowFullscreen=true;c.append(v)}
+  if(w.photo){const sh=el('button','ashot'),i=el('img');i.src=w.photo;i.alt=title;sh.append(i);sh.onclick=()=>{$('big').src=w.photo;$('big').alt=title;$('zoom').showModal()};c.append(sh)}
+  c.append(el('h3','',title),el('p','',d));
+  if(/^https:\/\//.test(w.url)){const a=el('a','btn',t.watch);a.href=w.url;a.target='_blank';a.rel='noopener';c.append(a)}
+  return c}));
  const f=$('float');f.hidden=!CONTACT.whatsapp;f.href='https://wa.me/'+CONTACT.whatsapp+'?text='+encodeURIComponent('Nak beli robot')}
 $('lang').onclick=()=>{L=L==='ms'?'en':'ms';try{localStorage.setItem('pnc-lang',L)}catch(e){}draw()};
 $('yr').textContent=new Date().getFullYear();draw();
 function route(){
  let h=location.hash;if(h==='#simulasi')h='#gamifikasi';
- const on=h==='#gamifikasi',won=h==='#pencapaian';$('home').hidden=on||won;$('play').hidden=!on;$('ach').hidden=!won;
+ const on=h==='#gamifikasi',won=h==='#pencapaian',ws=h==='#bengkel';$('work').hidden=!ws;$('home').hidden=on||won||ws;$('play').hidden=!on;$('ach').hidden=!won;
  document.querySelectorAll('a.tab').forEach(a=>a.classList.toggle('on',a.getAttribute('href')===(h||'#products')));
- draw();if(on||won)scrollTo(0,0);else if(h)$(h.slice(1))?.scrollIntoView()}
+ draw();if(on||won||ws)scrollTo(0,0);else if(h)$(h.slice(1))?.scrollIntoView()}
 addEventListener('hashchange',route);route();
-function apply(d){if(!d)return;CONTACT=d.contact;PRODUCTS=d.products;HERO=d.hero;if(d.apps)APPS=d.apps;if(d.achievements)ACH=d.achievements;draw()}
+function apply(d){if(!d)return;CONTACT=d.contact;PRODUCTS=d.products;HERO=d.hero;if(d.apps)APPS=d.apps;if(d.achievements)ACH=d.achievements;if(d.workshops)WORK=d.workshops;draw()}
 async function api(body){
  const r=await fetch('/api/site',body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'}).catch(()=>null);if(!r)throw new Error('Editing works on the live website only.');
  const j=await r.json().catch(()=>null);if(!r.ok||!j)throw new Error(j&&j.error||'Editing works on the live website only.');return j}
@@ -149,7 +166,7 @@ let auth=null,draft=null,dirty=false;
 $('admin').onclick=()=>{if(auth)return openEditor();$('lmsg').textContent='';$('login').showModal()};
 $('lf').onsubmit=async e=>{e.preventDefault();const a={user:$('u').value.trim(),pass:$('p').value};$('lmsg').textContent='Checking…';
  try{const j=await api({...a,action:'login'});auth=a;apply(j.data);$('p').value='';$('login').close();openEditor()}catch(x){$('lmsg').textContent=x.message}};
-function openEditor(){if(!dirty)draft=JSON.parse(JSON.stringify({contact:CONTACT,products:PRODUCTS,hero:HERO,apps:APPS,achievements:ACH}));$('emsg').textContent='';form();$('editor').showModal()}
+function openEditor(){if(!dirty)draft=JSON.parse(JSON.stringify({contact:CONTACT,products:PRODUCTS,hero:HERO,apps:APPS,achievements:ACH,workshops:WORK}));$('emsg').textContent='';form();$('editor').showModal()}
 function field(label,obj,key,type){
  const l=el('label','',label),i=el(type==='area'?'textarea':'input');if(type==='number'){i.type='number';i.min=0}
  i.value=obj[key]??'';i.oninput=()=>{obj[key]=type==='number'?Number(i.value):i.value;dirty=true};l.append(i);return l}
@@ -177,11 +194,15 @@ function form(){
    return box('Gamification app '+(n+1),field('Name',a,'name'),field('App link (leave empty to show Coming soon)',a,'url'),field('Description (BM)',a.d,'ms','area'),field('Description (EN)',a.d,'en','area'),photo(a),del)}),
   ...draft.achievements.map((a,n)=>{const del=el('button','link','Delete this achievement');let sure=false;
    del.onclick=()=>{if(!sure){sure=true;del.textContent='Tap again to delete';return}draft.achievements.splice(n,1);dirty=true;form()};
-   return box('Achievement '+(n+1),photo(a),field('Title (BM)',a.name,'ms'),field('Title (EN, optional)',a.name,'en'),field('Description (BM, optional)',a.d,'ms','area'),field('Description (EN, optional)',a.d,'en','area'),del)}))}
+   return box('Achievement '+(n+1),photo(a),field('Title (BM)',a.name,'ms'),field('Title (EN, optional)',a.name,'en'),field('Description (BM, optional)',a.d,'ms','area'),field('Description (EN, optional)',a.d,'en','area'),del)}),
+  ...draft.workshops.map((w,n)=>{const del=el('button','link','Delete this bengkel');let sure=false;
+   del.onclick=()=>{if(!sure){sure=true;del.textContent='Tap again to delete';return}draft.workshops.splice(n,1);dirty=true;form()};
+   return box('Bengkel '+(n+1),field('Title (BM)',w.name,'ms'),field('Title (EN, optional)',w.name,'en'),field('Facebook video link (facebook.com/reel/... plays on the page)',w,'url'),photo(w),field('Description (BM, optional)',w.d,'ms','area'),field('Description (EN, optional)',w.d,'en','area'),del)}))}
 const show=n=>{dirty=true;form();$('fields').children[n].scrollIntoView()};
 $('add').onclick=()=>{draft.products.push({name:{ms:'Produk baru',en:'New product'},price:0,photo:'',d:{ms:'',en:''}});show(1+draft.products.length)};
 $('addapp').onclick=()=>{draft.apps.push({name:'App baru',url:'',photo:'',d:{ms:'',en:''}});show(1+draft.products.length+draft.apps.length)};
 $('addach').onclick=()=>{draft.achievements.unshift({name:{ms:'',en:''},photo:'',d:{ms:'',en:''}});show(2+draft.products.length+draft.apps.length)};
+$('addws').onclick=()=>{draft.workshops.unshift({name:{ms:'',en:''},url:'',photo:'',d:{ms:'',en:''}});show(2+draft.products.length+draft.apps.length+draft.achievements.length)};
 $('close').onclick=()=>$('editor').close();
 $('save').onclick=async()=>{$('emsg').textContent='Saving…';$('save').disabled=true;
  try{const j=await api({...auth,action:'save',data:draft});dirty=false;apply(j.data);draft=JSON.parse(JSON.stringify(j.data));form();$('emsg').textContent='Saved. Visitors see it now.'}
