@@ -1,5 +1,6 @@
 const crypto = require('crypto');
 const { put, list, del } = require('@vercel/blob');
+const cell = require('../lib/cell');
 // Admin login comes from Vercel environment variables, never from the code.
 const AUTH = { user: process.env.ADMIN_USER, salt: process.env.ADMIN_SALT, hash: process.env.ADMIN_HASH };
 
@@ -37,9 +38,22 @@ const upgrade = (d) => {
   }
   return d;
 };
+// The 'latest' cell names the newest save, so a page load does not have to list the files:
+// listing uses the free plan's small monthly allowance, which the visitor counter also needs.
 const load = async () => {
-  const v = await versions();
-  return v.length ? upgrade(await (await fetch(v[v.length - 1].url)).json()) : null;
+  const c = await cell.read('latest');
+  let url = /^\d+$/.test(c?.value) ? new URL(`/site/${c.value}.json`, c.url).href : '';
+  if (!url) {
+    const last = (await versions()).pop();
+    if (!last) return null;
+    url = last.url;
+    // First load since the cell was added. If it was created meanwhile, that one is kept.
+    const id = /^site\/(\d+)\.json$/.exec(last.pathname)?.[1];
+    if (id && !c) await cell.write('latest', id, null).catch(() => {});
+  }
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('Saved content: HTTP ' + r.status);
+  return upgrade(await r.json());
 };
 
 const str = (x, n = 300) => String(x ?? '').slice(0, n);
@@ -97,8 +111,10 @@ module.exports = async (req, res) => {
     }
     if (action === 'save') {
       const next = clean(data);
-      await put(`site/${Date.now()}.json`, JSON.stringify(next),
+      const id = String(Date.now());
+      await put(`site/${id}.json`, JSON.stringify(next),
         { access: 'public', contentType: 'application/json', addRandomSuffix: false });
+      await cell.write('latest', id);
       const old = (await versions()).slice(0, -10).map((b) => b.url);
       if (old.length) await del(old);
       return res.status(200).json({ data: next });
