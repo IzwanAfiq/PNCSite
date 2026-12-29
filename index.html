@@ -122,10 +122,11 @@ function wa(label,msg){
  if(!CONTACT.whatsapp)return el('span','btn off',T[L].soon);
  const a=el('a','btn',label);a.href='https://wa.me/'+CONTACT.whatsapp+(msg?'?text='+encodeURIComponent(msg):'');a.target='_blank';a.rel='noopener';return a}
 let VISITS=0;
+function drawVisits(){$('visits').hidden=!VISITS;$('visits').textContent='👥 '+T[L].visits+': '+VISITS.toLocaleString('en-US')}
 function draw(){
  const t={...T[L],...HERO[L]};document.documentElement.lang=L;
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
- $('visits').hidden=!VISITS;$('visits').textContent='👥 '+t.visits+': '+VISITS.toLocaleString('en-US');
+ drawVisits();
  $('lang').textContent=L==='ms'?'EN':'BM';
  $('grid').replaceChildren(...PRODUCTS.map(p=>{
   const c=el('article','card'),ph=el('div','photo',p.photo?null:t.photo);
@@ -174,7 +175,7 @@ api().then(j=>apply(j.data)).catch(()=>{});
 // Visitor counter: this browser is counted once a day.
 (async()=>{const day=new Date().toDateString();let seen=false;try{seen=localStorage.getItem('pnc-visit')===day}catch(e){}
  const r=await fetch('/api/visit',{method:seen?'GET':'POST'});if(!r.ok)return;
- VISITS=(await r.json()).total||0;if(!seen)try{localStorage.setItem('pnc-visit',day)}catch(e){}draw()})().catch(()=>{});
+ VISITS=(await r.json()).total||0;if(!seen)try{localStorage.setItem('pnc-visit',day)}catch(e){}drawVisits()})().catch(()=>{});
 let auth=null,draft=null,dirty=false;
 $('admin').onclick=()=>{if(auth)return openEditor();$('lmsg').textContent='';$('login').showModal()};
 $('lf').onsubmit=async e=>{e.preventDefault();const a={user:$('u').value.trim(),pass:$('p').value};$('lmsg').textContent='Checking…';
