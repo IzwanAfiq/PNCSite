@@ -20,9 +20,26 @@ const ok = (user, pass) => {
 // Each save is a new file, so a cached older copy is never read back.
 const versions = async () =>
   (await list({ prefix: 'site/' })).blobs.sort((a, b) => a.pathname.localeCompare(b.pathname));
+const TEMPEST = {
+  name: 'TempestBot Sumo Arena', url: 'https://tempestbot-sumoauto.vercel.app', photo: 'game-tempest.webp',
+  d: {
+    ms: 'Bina robot sumo 1KG, aturcara dengan blok kod dan lawan AI.',
+    en: 'Build a 1KG sumo robot, program it with code blocks and fight an AI rival.',
+  },
+};
+// Saved edits replace the site's starting content, so an app added in code must also be added
+// to older saves. Saves made since then carry rev 1 and are left alone, so Admin can delete it.
+const upgrade = (d) => {
+  if (!d || d.rev >= 1 || !Array.isArray(d.apps)) return d;
+  if (!d.apps.some((a) => a.url === TEMPEST.url)) {
+    const soon = d.apps.findIndex((a) => !a.url);
+    d.apps.splice(soon < 0 ? d.apps.length : soon, 0, TEMPEST);
+  }
+  return d;
+};
 const load = async () => {
   const v = await versions();
-  return v.length ? (await fetch(v[v.length - 1].url)).json() : null;
+  return v.length ? upgrade(await (await fetch(v[v.length - 1].url)).json()) : null;
 };
 
 const str = (x, n = 300) => String(x ?? '').slice(0, n);
@@ -31,6 +48,7 @@ const two = (o) => ({ ms: str(o?.ms, 1000), en: str(o?.en, 1000) });
 const pic = (u) =>
   /^https:\/\/[\w-]+\.public\.blob\.vercel-storage\.com\//.test(u) || /^[\w-]+\.(jpg|webp)$/.test(u) ? u : '';
 const clean = (d) => ({
+  rev: 1,
   contact: {
     whatsapp: str(d.contact.whatsapp).replace(/\D/g, ''),
     address: str(d.contact.address), social: /^https:\/\//.test(d.contact.social) ? str(d.contact.social) : '',
