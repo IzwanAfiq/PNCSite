@@ -21,20 +21,30 @@ const ok = (user, pass) => {
 // Each save is a new file, so a cached older copy is never read back.
 const versions = async () =>
   (await list({ prefix: 'site/' })).blobs.sort((a, b) => a.pathname.localeCompare(b.pathname));
-const TEMPEST = {
-  name: 'TempestBot Sumo Arena', url: 'https://tempestbot-sumoauto.vercel.app', photo: 'game-tempest.webp',
-  d: {
-    ms: 'Bina robot sumo 1KG, aturcara dengan blok kod dan lawan AI.',
-    en: 'Build a 1KG sumo robot, program it with code blocks and fight an AI rival.',
-  },
-};
 // Saved edits replace the site's starting content, so an app added in code must also be added
-// to older saves. Saves made since then carry rev 1 and are left alone, so Admin can delete it.
+// to older saves. Each save carries the rev it was made at, and only apps newer than that are
+// added, so one deleted in Admin stays deleted. To add an app, append it with the next rev.
+const ADDED = [
+  [1, 'TempestBot Sumo Arena', 'https://tempestbot-sumoauto.vercel.app', 'game-tempest.webp',
+    'Bina robot sumo 1KG, aturcara dengan blok kod dan lawan AI.',
+    'Build a 1KG sumo robot, program it with code blocks and fight an AI rival.'],
+  [2, 'PNC Robot Battle', 'https://pnc-robot-battle.vercel.app', 'game-battle.webp',
+    'Tolak robot atau menara lawan keluar gelanggang.',
+    'Push the rival robot or its tower out of the ring.'],
+  [2, 'PNC Water Rocket Challenge', 'https://pnc-water-rocket.vercel.app', 'game-rocket.webp',
+    'Bina roket botol, isi air, pam udara dan lancarkan ke sasaran.',
+    'Build a bottle rocket, add water, pump air and launch it at a target.'],
+  [2, 'PNC Bridge Building Challenge', 'https://pnc-bridge-challenge.vercel.app', 'game-bridge.webp',
+    'Bina jambatan lidi sate dan uji berapa berat yang mampu ditanggung.',
+    'Build a satay stick bridge and test how much weight it can hold.'],
+];
+const REV = Math.max(...ADDED.map(([rev]) => rev));
 const upgrade = (d) => {
-  if (!d || d.rev >= 1 || !Array.isArray(d.apps)) return d;
-  if (!d.apps.some((a) => a.url === TEMPEST.url)) {
+  if (!d || !Array.isArray(d.apps)) return d;
+  for (const [rev, name, url, photo, ms, en] of ADDED) {
+    if ((d.rev || 0) >= rev || d.apps.some((a) => a.url.replace(/\/+$/, '') === url)) continue;
     const soon = d.apps.findIndex((a) => !a.url);
-    d.apps.splice(soon < 0 ? d.apps.length : soon, 0, TEMPEST);
+    d.apps.splice(soon < 0 ? d.apps.length : soon, 0, { name, url, photo, d: { ms, en } });
   }
   return d;
 };
@@ -62,7 +72,7 @@ const two = (o) => ({ ms: str(o?.ms, 1000), en: str(o?.en, 1000) });
 const pic = (u) =>
   /^https:\/\/[\w-]+\.public\.blob\.vercel-storage\.com\//.test(u) || /^[\w-]+\.(jpg|webp)$/.test(u) ? u : '';
 const clean = (d) => ({
-  rev: 1,
+  rev: REV,
   contact: {
     whatsapp: str(d.contact.whatsapp).replace(/\D/g, ''),
     address: str(d.contact.address), social: /^https:\/\//.test(d.contact.social) ? str(d.contact.social) : '',
