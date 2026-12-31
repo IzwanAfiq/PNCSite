@@ -38,14 +38,27 @@ const ADDED = [
     'Bina jambatan lidi sate dan uji berapa berat yang mampu ditanggung.',
     'Build a satay stick bridge and test how much weight it can hold.'],
 ];
-const REV = Math.max(...ADDED.map(([rev]) => rev));
+const POSTER = {
+  photo: 'pencapaian-2026.webp',
+  name: { ms: 'Kejayaan Robotik 2026', en: 'Robotics Achievements 2026' },
+  d: {
+    ms: 'Johan, naib johan dan tempat ketiga bersama robot Chelot, Badak dan Bilis Evo.',
+    en: 'First, second and third places with the Chelot, Badak and Bilis Evo robots.',
+  },
+};
+const POSTER_REV = 3;
+const REV = Math.max(POSTER_REV, ...ADDED.map(([rev]) => rev));
 const upgrade = (d) => {
-  if (!d || !Array.isArray(d.apps)) return d;
-  for (const [rev, name, url, photo, ms, en] of ADDED) {
+  if (!d) return d;
+  if ((d.rev || 0) < POSTER_REV && !d.achievements?.some((a) => a.photo === POSTER.photo)) {
+    d.achievements = [...(d.achievements || []), POSTER];
+  }
+  if (Array.isArray(d.apps)) for (const [rev, name, url, photo, ms, en] of ADDED) {
     if ((d.rev || 0) >= rev || d.apps.some((a) => a.url.replace(/\/+$/, '') === url)) continue;
     const soon = d.apps.findIndex((a) => !a.url);
     d.apps.splice(soon < 0 ? d.apps.length : soon, 0, { name, url, photo, d: { ms, en } });
   }
+  d.rev = REV;
   return d;
 };
 // The 'latest' cell names the newest save, so a page load does not have to list the files:
@@ -72,7 +85,9 @@ const two = (o) => ({ ms: str(o?.ms, 1000), en: str(o?.en, 1000) });
 const pic = (u) =>
   /^https:\/\/[\w-]+\.public\.blob\.vercel-storage\.com\//.test(u) || /^[\w-]+\.(jpg|webp)$/.test(u) ? u : '';
 const clean = (d) => ({
-  rev: REV,
+  // The rev the editor's page was loaded with: a page left open since before an addition sends
+  // an older one, so the addition is put back instead of being lost.
+  rev: Math.min(REV, Number(d.rev) || 0),
   contact: {
     whatsapp: str(d.contact.whatsapp).replace(/\D/g, ''),
     address: str(d.contact.address), social: /^https:\/\//.test(d.contact.social) ? str(d.contact.social) : '',
@@ -120,7 +135,7 @@ module.exports = async (req, res) => {
       return res.status(200).json({ url });
     }
     if (action === 'save') {
-      const next = clean(data);
+      const next = upgrade(clean(data));
       const id = String(Date.now());
       await put(`site/${id}.json`, JSON.stringify(next),
         { access: 'public', contentType: 'application/json', addRandomSuffix: false });

@@ -59,6 +59,9 @@ nav .brand{display:flex;align-items:center;gap:8px;white-space:nowrap}nav .brand
 @media(max-width:380px){nav .brand{font-size:0;gap:0}}
 #ach .lead{color:var(--dim);margin:-10px 0 20px}.empty{color:var(--dim)}
 #alist{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.poster{grid-column:1/-1}.poster .ashot{aspect-ratio:auto}.poster .ashot img{height:auto}.poster h3{font-size:22px}
+.slot{min-height:230px;border:2px dashed var(--line);border-radius:16px;background:none;color:var(--dim);font:14px Inter,sans-serif;cursor:pointer;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center}.slot:hover{border-color:var(--or)}.slot .plus{font-size:34px;line-height:1;color:var(--or)}
+@media(max-width:760px){.slot{min-height:120px}#zoom.poster img{max-width:none;max-height:none;width:1100px}}
 .ashot{border:0;padding:0;background:none;cursor:zoom-in;aspect-ratio:4/3;border-radius:10px;overflow:hidden}.ashot img{width:100%;height:100%;object-fit:cover;display:block}
 #zoom{width:auto;max-width:94vw;padding:8px;cursor:zoom-out}#zoom img{display:block;max-width:100%;max-height:85vh}
 @media(max-width:640px){nav .wrap{flex-wrap:wrap;height:auto;padding-top:8px;row-gap:2px;justify-content:space-between}nav .brand{font-size:16px;order:0}nav .brand img{width:30px;height:30px}button.lang{order:1}nav a.tab{order:2;font-size:13px}nav .wrap::after{content:'';order:1;flex-basis:100%;height:0}}
@@ -109,15 +112,19 @@ let APPS=[
  {name:'PNC Bridge Building Challenge',url:'https://pnc-bridge-challenge.vercel.app',photo:'game-bridge.webp',d:{ms:'Bina jambatan lidi sate dan uji berapa berat yang mampu ditanggung.',en:'Build a satay stick bridge and test how much weight it can hold.'}},
  {name:'Permainan baharu',url:'',photo:'soon.webp',d:{ms:'Akan datang.',en:'Coming soon.'}}
 ];
-let ACH=[];
+let auth=null,draft=null,dirty=false;
+let ACH=[
+ {name:{ms:'Kejayaan Robotik 2026',en:'Robotics Achievements 2026'},photo:'pencapaian-2026.webp',d:{ms:'Johan, naib johan dan tempat ketiga bersama robot Chelot, Badak dan Bilis Evo.',en:'First, second and third places with the Chelot, Badak and Bilis Evo robots.'}}
+];
+let REV=0;
 let WORK=[
  {name:{ms:'Bengkel Robotik SK Relong, Kuala Lipis',en:'Robotics Workshop at SK Relong, Kuala Lipis'},url:'https://www.facebook.com/reel/1844566283093987',photo:'',d:{ms:'',en:''}},
  {name:{ms:'Bengkel Robotik & Mini Soccer Game, SK Keratong Sepuluh',en:'Robotics Workshop & Mini Soccer Game, SK Keratong Sepuluh'},url:'https://www.facebook.com/reel/1612483270205885',photo:'',d:{ms:'',en:''}}
 ];
 let HERO={ms:{h1:'Robot untuk STEM sekolah dan pertandingan',sub:'Kit dan robot daripada PNC Robotics untuk guru dan pelajar.'},en:{h1:'Robots for school STEM and competitions',sub:'Kits and robots from PNC Robotics for teachers and students.'}};
 const T={
- ms:{visits:'Pelawat',navP:'Produk & Harga',tabP:'Produk',tabS:'Gamifikasi',lead:'Cuba permainan dan simulasi robot PNC.',play:'Buka',coming:'Akan datang',tabC:'Hubungi',tabW:'Bengkel',ctaQ:'Berminat untuk adakan bengkel di sekolah anda?',ctaP:'Hubungi kami.',wlead:'Bengkel robotik yang dikendalikan oleh PNC Robotics.',watch:'Tonton di Facebook',tabA:'Pencapaian',alead:'Pencapaian dan aktiviti PNC Robotics.',aempty:'Gambar akan ditambah tidak lama lagi.',navC:'Hubungi Kami',h1:'Robot untuk STEM sekolah dan pertandingan',sub:'Kit dan robot daripada PNC Robotics untuk guru dan pelajar.',see:'Lihat produk',order:'Tempah di WhatsApp',chat:'WhatsApp kami',soon:'Nombor belum ditetapkan',photo:'Gambar akan ditambah',todo:'Belum diisi',phone:'Telefon',email:'E-mel',address:'Alamat',social:'Media sosial',msg:'Nak beli robot: '},
- en:{visits:'Visitors',navP:'Products & Prices',tabP:'Products',tabS:'Gamification',lead:'Try PNC robot games and simulators.',play:'Open',coming:'Coming soon',tabC:'Contact',tabW:'Workshops',ctaQ:'Interested in running a workshop at your school?',ctaP:'Contact us.',wlead:'Robotics workshops run by PNC Robotics.',watch:'Watch on Facebook',tabA:'Achievements',alead:'PNC Robotics achievements and activities.',aempty:'Photos will be added soon.',navC:'Contact Us',h1:'Robots for school STEM and competitions',sub:'Kits and robots from PNC Robotics for teachers and students.',see:'See products',order:'Order on WhatsApp',chat:'WhatsApp us',soon:'Number not added yet',photo:'Photo coming soon',todo:'Not added yet',phone:'Phone',email:'Email',address:'Address',social:'Social media',msg:'Nak beli robot: '}
+ ms:{soonPic:'Gambar akan datang',addPic:'Tambah gambar',visits:'Pelawat',navP:'Produk & Harga',tabP:'Produk',tabS:'Gamifikasi',lead:'Cuba permainan dan simulasi robot PNC.',play:'Buka',coming:'Akan datang',tabC:'Hubungi',tabW:'Bengkel',ctaQ:'Berminat untuk adakan bengkel di sekolah anda?',ctaP:'Hubungi kami.',wlead:'Bengkel robotik yang dikendalikan oleh PNC Robotics.',watch:'Tonton di Facebook',tabA:'Pencapaian',alead:'Pencapaian dan aktiviti PNC Robotics.',aempty:'Gambar akan ditambah tidak lama lagi.',navC:'Hubungi Kami',h1:'Robot untuk STEM sekolah dan pertandingan',sub:'Kit dan robot daripada PNC Robotics untuk guru dan pelajar.',see:'Lihat produk',order:'Tempah di WhatsApp',chat:'WhatsApp kami',soon:'Nombor belum ditetapkan',photo:'Gambar akan ditambah',todo:'Belum diisi',phone:'Telefon',email:'E-mel',address:'Alamat',social:'Media sosial',msg:'Nak beli robot: '},
+ en:{soonPic:'Photo coming soon',addPic:'Add a photo',visits:'Visitors',navP:'Products & Prices',tabP:'Products',tabS:'Gamification',lead:'Try PNC robot games and simulators.',play:'Open',coming:'Coming soon',tabC:'Contact',tabW:'Workshops',ctaQ:'Interested in running a workshop at your school?',ctaP:'Contact us.',wlead:'Robotics workshops run by PNC Robotics.',watch:'Watch on Facebook',tabA:'Achievements',alead:'PNC Robotics achievements and activities.',aempty:'Photos will be added soon.',navC:'Contact Us',h1:'Robots for school STEM and competitions',sub:'Kits and robots from PNC Robotics for teachers and students.',see:'See products',order:'Order on WhatsApp',chat:'WhatsApp us',soon:'Number not added yet',photo:'Photo coming soon',todo:'Not added yet',phone:'Phone',email:'Email',address:'Address',social:'Social media',msg:'Nak beli robot: '}
 };
 let L='ms';try{if(localStorage.getItem('pnc-lang')==='en')L='en'}catch(e){}
 const $=i=>document.getElementById(i);
@@ -151,13 +158,15 @@ function draw(){
    if(live){const k=el('a');k.href=a.url;k.target='_blank';k.rel='noopener';k.append(sh);c.append(k)}else c.append(sh)}
   c.append(el('h3','',a.name),el('p','',a.d[L]),o);return c}));
  $('aempty').hidden=ACH.length>0;
- $('alist').replaceChildren(...ACH.map(a=>{const c=el('article','card'),title=a.name[L]||a.name.ms||a.name.en,d=a.d[L]||a.d.ms||a.d.en;
-  if(a.photo){const sh=el('button','ashot'),i=el('img');i.src=a.photo;i.alt=title;i.loading='lazy';sh.append(i);sh.onclick=()=>{$('big').src=a.photo;$('big').alt=title;$('zoom').showModal()};c.append(sh)}
-  if(title)c.append(el('h3','',title));if(d)c.append(el('p','',d));return c}));
+ // The poster comes first at full width. Empty spaces after it open Admin, ready to add a photo.
+ const poster=a=>/^pencapaian-/.test(a.photo),rest=ACH.filter(a=>!poster(a)),slots=Math.max(auth?1:0,3-rest.length);
+ $('alist').replaceChildren(...[...ACH.filter(poster),...rest].map(a=>{const c=el('article',poster(a)?'card poster':'card'),title=a.name[L]||a.name.ms||a.name.en,d=a.d[L]||a.d.ms||a.d.en;
+  if(a.photo){const sh=el('button','ashot'),i=el('img');i.src=a.photo;i.alt=title;i.loading='lazy';sh.append(i);sh.setAttribute('aria-label',title||t.tabA);sh.onclick=()=>{$('big').src=a.photo;$('big').alt=title;$('zoom').classList.toggle('poster',poster(a));$('zoom').showModal()};c.append(sh)}
+  if(title)c.append(el('h3','',title));if(d)c.append(el('p','',d));return c}),...Array.from({length:slots},()=>{const b=el('button','slot');b.append(el('span','plus','+'),el('span','',auth?t.addPic:t.soonPic));b.onclick=addPicture;return b}));
  // Facebook players load only while the Bengkel tab is open.
  $('wlist').replaceChildren(...(location.hash==='#bengkel'?WORK:[]).map(w=>{const c=el('article','card'),title=w.name[L]||w.name.ms||w.name.en,d=w.d[L]||w.d.ms||w.d.en;
   if(/^https:\/\/www\.facebook\.com\/(reel\/\d|watch|[^\/]+\/videos\/)/.test(w.url)){const v=el('iframe','fbv');v.title=title;v.src='https://www.facebook.com/plugins/video.php?show_text=false&width=267&height=476&href='+encodeURIComponent(w.url);v.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';v.allowFullscreen=true;c.append(v)}
-  if(w.photo){const sh=el('button','ashot'),i=el('img');i.src=w.photo;i.alt=title;sh.append(i);sh.onclick=()=>{$('big').src=w.photo;$('big').alt=title;$('zoom').showModal()};c.append(sh)}
+  if(w.photo){const sh=el('button','ashot'),i=el('img');i.src=w.photo;i.alt=title;sh.append(i);sh.onclick=()=>{$('big').src=w.photo;$('big').alt=title;$('zoom').classList.remove('poster');$('zoom').showModal()};c.append(sh)}
   c.append(el('h3','',title),el('p','',d));
   if(/^https:\/\//.test(w.url)){const a=el('a','btn',t.watch);a.href=w.url;a.target='_blank';a.rel='noopener';c.append(a)}
   return c}));
@@ -171,7 +180,7 @@ function route(){
  draw();if(on||won||ws)scrollTo(0,0);else if(h)$(h.slice(1))?.scrollIntoView()}
 addEventListener('hashchange',route);route();
 document.querySelector('a.brand').addEventListener('click',e=>{e.preventDefault();history.pushState(null,'',location.pathname+location.search);route();scrollTo(0,0)});
-function apply(d){if(!d)return;CONTACT=d.contact;PRODUCTS=d.products;HERO=d.hero;if(d.apps)APPS=d.apps;if(d.achievements)ACH=d.achievements;if(d.workshops)WORK=d.workshops;draw()}
+function apply(d){if(!d)return;REV=d.rev||0;CONTACT=d.contact;PRODUCTS=d.products;HERO=d.hero;if(d.apps)APPS=d.apps;if(d.achievements)ACH=d.achievements;if(d.workshops)WORK=d.workshops;draw()}
 async function api(body){
  const r=await fetch('/api/site',body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'}).catch(()=>null);if(!r)throw new Error('Editing works on the live website only.');
  const j=await r.json().catch(()=>null);if(!r.ok||!j)throw new Error(j&&j.error||'Editing works on the live website only.');return j}
@@ -180,11 +189,14 @@ api().then(j=>apply(j.data)).catch(()=>{});
 (async()=>{const day=new Date().toDateString();let seen=false;try{seen=localStorage.getItem('pnc-visit')===day}catch(e){}
  const r=await fetch('/api/visit',{method:seen?'GET':'POST'});if(!r.ok)return;
  VISITS=(await r.json()).total||0;if(!seen)try{localStorage.setItem('pnc-visit',day)}catch(e){}drawVisits()})().catch(()=>{});
-let auth=null,draft=null,dirty=false;
-$('admin').onclick=()=>{if(auth)return openEditor();$('lmsg').textContent='';$('login').showModal()};
+
+let wantPic=false;
+function signIn(){if(auth)return openEditor();$('lmsg').textContent='';$('login').showModal()}
+$('admin').onclick=()=>{wantPic=false;signIn()};
+function addPicture(){wantPic=true;signIn()}
 $('lf').onsubmit=async e=>{e.preventDefault();const a={user:$('u').value.trim(),pass:$('p').value};$('lmsg').textContent='Checking…';
  try{const j=await api({...a,action:'login'});auth=a;apply(j.data);$('p').value='';$('login').close();openEditor()}catch(x){$('lmsg').textContent=x.message}};
-function openEditor(){if(!dirty)draft=JSON.parse(JSON.stringify({contact:CONTACT,products:PRODUCTS,hero:HERO,apps:APPS,achievements:ACH,workshops:WORK}));$('emsg').textContent='';form();$('editor').showModal()}
+function openEditor(){if(!dirty)draft=JSON.parse(JSON.stringify({rev:REV,contact:CONTACT,products:PRODUCTS,hero:HERO,apps:APPS,achievements:ACH,workshops:WORK}));$('emsg').textContent='';form();$('editor').showModal();if(wantPic){wantPic=false;$('addach').click()}}
 function field(label,obj,key,type){
  const l=el('label','',label),i=el(type==='area'?'textarea':'input');if(type==='number'){i.type='number';i.min=0}
  i.value=obj[key]??'';i.oninput=()=>{obj[key]=type==='number'?Number(i.value):i.value;dirty=true};l.append(i);return l}
